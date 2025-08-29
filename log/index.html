@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>About - AUNya</title>
+        <link rel="icon" href="./img/_preview.ico">
+        <!-- index.css -->
+        <link rel="stylesheet" href="./css/about-index.css">
+        <!-- inject head-->
+        <link rel="canonical" href="https://tbmiao.dpdns.org/log/index.html">
+        <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+
+ 
+        <!-- keyboard-->
+        <!-- righhtside-->
+            <main class="layout hide-aside" id="content-inner">
+                <div id="page">
+                    <div id="about-page">
+                        <div class="author-title">📄 本站日志 📄</div>
+                        <button class="button:hover" onclick="window.location.href='/'">点击我，返回首页，awa</button>
+                        <div class="author-content">
+                            <div class="create-site-post author-content-item single">
+                                <div class="author-content-item-tips">本站</div>
+                                <span class="author-content-item-title">日志</span>
+                                <h2><b>2025-08-08</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                添加邮箱（Bate版）。在about。
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2025-08-07</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                正式推出 v0.0.5
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2025-01-02</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                正式推出 v0.0.1 Git时忘写了..
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2025-01-01</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <b style="color: gold;">🎉 网站1周年啦！！ 🎉</b><br>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-12-25</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                网站成功完美完成，中间由于学业就停止了，后续不会停止更新了。
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-12-01</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                学了JS，并给网站加上了。
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-11-12</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                懒得写日志，剩余的都是更新美化。
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-11-11</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                我™回来了，嘿嘿。(没素质，别骂人！！！)
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-08-16</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                由于学业，只能停止更新了，不过能访问。<br>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-08-15</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                嗯算上一个好看的网站了，awa。<br>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-03-05</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                嗯...学了CSS，网站就好看了些吗？<br>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <h2><b>2024-01-01</b></h2>
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                本站的初型是一个只有html，没有CSS和js的的页面，毫无美观。
+                                <p style="color: rgb(0, 153, 255);">------------------------------------</p>
+                                <div class="author-content-item-tips">最后更新：2025-08-07</div>
+                            </div>
+                        </div>
+                    </div>
+        <script>
+            const pjax = new Pjax({
+                elements: 'a:not([target="_blank"])',
+                selectors: ["title", "#body-wrap", "#site-config", "meta[name=\"description\"]", ".js-pjax", "meta[property^=\"og:\"]", "#config-diff", ".rs_show", ".rs_hide"],
+                cacheBust: false,
+                analytics: false,
+                scrollRestoration: false
+            })
+
+            document.querySelectorAll('script[data-pjax]').forEach(item=>{
+                const newScript = document.createElement('script')
+                const content = item.text || item.textContent || item.innerHTML || ""
+                Array.from(item.attributes).forEach(attr=>newScript.setAttribute(attr.name, attr.value))
+                newScript.appendChild(document.createTextNode(content))
+                item.parentNode.replaceChild(newScript, item)
+            }
+            )
+
+            document.addEventListener('pjax:complete', ()=>{
+                window.refreshFn()
+
+                document.querySelectorAll('script[data-pjax]').forEach(item=>{
+                    const newScript = document.createElement('script')
+                    const content = item.text || item.textContent || item.innerHTML || ""
+                    Array.from(item.attributes).forEach(attr=>newScript.setAttribute(attr.name, attr.value))
+                    newScript.appendChild(document.createTextNode(content))
+                    item.parentNode.replaceChild(newScript, item)
+                }
+                )
+
+                GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+            }
+            )
+
+            document.addEventListener('pjax:error', (e)=>{
+                if (e.request.status === 404) {
+                    pjax.loadUrl('/404.html')
+                }
+            }
+            )
+        </script>
+    <footer class="nav01_fooder">
+      <p>MIT Licensed | © 2024-至今 TBNYA's Lab |  Powered by tbnya<br>
+    </footer>
+</html>

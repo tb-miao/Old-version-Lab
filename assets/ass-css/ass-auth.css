@@ -1,0 +1,149 @@
+/* 修改 body 样式 */
+body {
+    font-family: 'Klee One', sans-serif; /* 使用二次元风格的字体 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-image: url('./assets/images/secondary-background.png'); /* 设置二次元风格的背景图片 */
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+    transition: background-image 0.8s ease-in-out;
+    background-color: #f1f1f1; /* 确保有一个默认的背景色 */
+}
+
+/* 修改 .login-container 样式 */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 30px;
+    background-color: rgba(255, 255, 255, 0.1); /* 更浅的背景色 */
+    border-radius: 25px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    width: 350px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+    border: 2px solid #ff69b4; /* 添加边框 */
+}
+
+/* 修改 h2 样式 */
+h2 {
+    margin-bottom: 20px;
+    font-size: 48px;
+    color: #ff69b4; /* 使用粉红色 */
+    text-shadow: 2px 2px 4px #000000;
+}
+
+/* 修改 input 样式 */
+input {
+    display: block;
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 2px solid #ff69b4;
+    border-radius: 20px;
+    font-size: 16px;
+    color: #333333;
+    background-color: rgba(255, 255, 255, 0.2);
+    transition: border-color 0.3s ease;
+}
+
+input:focus {
+    border-color: #ff1493;
+    outline: none;
+}
+
+/* 修改 button 样式 */
+button {
+    width: 100%;
+    padding: 14px;
+    background-color: #ff69b4;
+    color: #ffffff;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+    box-shadow: 0 0 10px rgba(255, 105, 180, 0.5); /* 添加阴影效果 */
+}
+
+button:hover {
+    background-color: #ff1493;
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.7); /* 增强阴影效果 */
+}
+
+/* 修改 .image-container 和其中 img 样式 */
+.image-container {
+    margin-top: 20px;
+    width: 250px;
+    height: 250px;
+}
+
+.image-container img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    animation: rotate infinite 10s linear; /* 添加旋转动画 */
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.5); /* 添加阴影效果 */
+}
+
+/* 修改 .nav01_fooder 样式 */
+.nav01_fooder {
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    right: 0;
+    margin: auto;
+    color: #ff69b4;
+    font: 12px 'Klee One', sans-serif;
+    text-shadow: 2px 2px 4px #000000;
+}
+
+/* 新增一些二次元特有的装饰样式 */
+.login-container::before {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    background-image: url('./assets/images/secondary-decor.png'); /* 添加装饰图片 */
+    background-size: cover;
+    background-position: center;
+    border-radius: 30px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: fadeRotate 15s linear infinite;
+}
+
+/* 新增动画效果 */
+@keyframes fadeRotate {
+    0% {
+        transform: rotate(0deg);
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: rotate(360deg);
+        opacity: 0.3;
+    }
+}
+#warning {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border: 1px solid #f5c6cb;
+            border-radius: 5px;
+            z-index: 1000;
+            display: none;
+        }

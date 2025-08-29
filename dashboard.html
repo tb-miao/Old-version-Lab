@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>🚧施工中...</title>
+        <link rel="icon" href="./assets/images/_preview.ico">
+        <!-- index.css-->
+        <link rel="stylesheet" href="./dashboard-file/css/about-index.css">
+        <!-- inject head-->
+
+        <link rel="stylesheet" href="https://fastly.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css">
+
+ 
+        <!-- keyboard-->
+        <!-- righhtside-->
+            <main class="layout hide-aside" id="content-inner">
+                <div id="page">
+                    <div id="about-page">
+                        
+                        <div class="author-title">🚧施工中...</div>
+                        <button class="button:hover" onclick="window.location.href='/'">点击我，返回首页，awa</button>
+                        <div class="author-content">
+                            <div class="author-content-item myInfoAndWittyWord">
+                                <div class="title1">你好，施工中...</div>
+                                <div class="title2">
+                                    <span class="inline-word">🚧施工中...</span>
+                                </div>
+                                <div class="title1">是施工中...</div>
+                            </div>
+                            <!-- <div class="aboutsiteTips author-content-item">
+                                <div class="author-content-item-tips">追求</div>
+                                <h2>
+                                    <span class="inline-word">
+                                        源于<br>热爱而去创造
+                                    </span>
+                                    <div class="mask">
+                                        <span class="first-tips" data-show="">优秀的产品</span>
+                                        <span>出色的设计</span>
+                                        <span>高效的编程</span>
+                                        <span data-up="">人性化的用户体验</span>
+                                    </div>
+                                </h2>
+                            </div> -->
+                        </div>
+                        <script>
+                            var pursuitInterval = null;
+                            pursuitInterval = setInterval(function() {
+                                const show = document.querySelector('span[data-show]')
+                                const next = show.nextElementSibling || document.querySelector('.first-tips')
+                                const up = document.querySelector('span[data-up]')
+                                if (up) {
+                                    up.removeAttribute('data-up')
+                                }
+                                show.removeAttribute('data-show')
+                                show.setAttribute('data-up', '')
+                                next.setAttribute('data-show', '')
+                            }, 2000)
+
+                            document.addEventListener('pjax:send', function() {
+                                clearInterval(pursuitInterval);
+                            });
+                        </script>
+                        <!-- <div class="author-content">
+                            <div class="author-content-item maxim">
+                                <div class="author-content-item-tips">座右铭</div>
+                                <span class="maxim-title">
+                                    <span>破釜沉舟，</span>
+                                    <span>砥砺前行。</span>
+                                </span>
+                            </div>
+                            <div class="author-content-item buff">
+                                <div class="card-content">
+                                    <div class="author-content-item-tips">特长</div>
+                                    <span class="buff-title">
+                                        <span>
+                                            数学<span class="inline-word">专家</span>
+                                        </span>
+                                        <span>
+                                            学习能力<span class="inline-word">MAX</span>
+                                        </span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div> -->
+                        <div class="author-content">
+                            <div class="create-site-post author-content-item single">
+                                <div class="author-content-item-tips">心ERROR</div>
+                                <span class="author-content-item-title">ERROR？</span>
+                                <br>
+                                ERROR 404 NOT FOUND -施工中...<br>
+                                <b>这代码真💢™难写💢💢💢💢</b><br>
+                                <b>🎞如果无聊就听会歌吧</b><br>
+                                <iframe src="//player.bilibili.com/player.html?isOutside=true&aid=1652951905&bvid=BV1JE421u76j&cid=26302090849&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true" width="90%" height="600"></iframe><br>
+                                <b>（➡ 如果没声音的话，就点击一下视频右下方的 🔊 。</b><br>
+                                <b>🎼音乐作者地址：<a href="https://space.bilibili.com/473586817/lists/3537786?type=season" style="color: #f5007a;"id="link-content,unsafeTarget"><i>BiliBili.COM</i></a>⬅）</b>
+                            </div>
+                        </div>
+                    </div>
+        <script>
+            const pjax = new Pjax({
+                elements: 'a:not([target="_blank"])',
+                selectors: ["title", "#body-wrap", "#site-config", "meta[name=\"description\"]", ".js-pjax", "meta[property^=\"og:\"]", "#config-diff", ".rs_show", ".rs_hide"],
+                cacheBust: false,
+                analytics: false,
+                scrollRestoration: false
+            })
+
+            document.querySelectorAll('script[data-pjax]').forEach(item=>{
+                const newScript = document.createElement('script')
+                const content = item.text || item.textContent || item.innerHTML || ""
+                Array.from(item.attributes).forEach(attr=>newScript.setAttribute(attr.name, attr.value))
+                newScript.appendChild(document.createTextNode(content))
+                item.parentNode.replaceChild(newScript, item)
+            }
+            )
+
+            document.addEventListener('pjax:complete', ()=>{
+                window.refreshFn()
+
+                document.querySelectorAll('script[data-pjax]').forEach(item=>{
+                    const newScript = document.createElement('script')
+                    const content = item.text || item.textContent || item.innerHTML || ""
+                    Array.from(item.attributes).forEach(attr=>newScript.setAttribute(attr.name, attr.value))
+                    newScript.appendChild(document.createTextNode(content))
+                    item.parentNode.replaceChild(newScript, item)
+                }
+                )
+
+                GLOBAL_CONFIG.islazyload && window.lazyLoadInstance.update()
+
+            }
+            )
+
+            document.addEventListener('pjax:error', (e)=>{
+                if (e.request.status === 404) {
+                    pjax.loadUrl('/404.html')
+                }
+            }
+            )
+        </script>
+    <footer class="nav01_fooder">
+      <p>MIT Licensed | © 2024-至今 TBNYA's Lab |  Powered by tbnya<br>
+    </footer>
+    <script src="./in/index.d1e0d241.js"></script>
+    <script src="./in/safeRedirect.js"></script>
+    <script>
+        // 初始化安全跳转逻辑
+        SetSafeA(['https://16556.com']);
+    </script>
+</html>

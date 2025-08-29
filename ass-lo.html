@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="./assets/images/_preview.ico">
+    <title>验证</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kyoji', Arial, sans-serif;
+            background: linear-gradient(135deg, #ff728c 0%, #ffd7e2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .captcha-container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 400px;
+            max-width: 100%;
+        }
+
+        .captcha-header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            padding: 20px;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .puzzle-container {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            background: #e6f7ff;
+            overflow: hidden;
+        }
+
+        .puzzle-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .puzzle-piece {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: #ffdd9f;
+            border: 2px solid #ffaaa8;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+            border-radius: 16px;
+        }
+
+        .puzzle-hole {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 174, 174, 0.5);
+            border: 2px dashed #fff;
+            z-index: 5;
+            border-radius: 16px;
+        }
+
+        .slider-container {
+            padding: 20px;
+            background: #e6f7ff;
+        }
+
+        .slider-track {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            background: #e9ecef;
+            border-radius: 25px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .slider-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #b3d4fc, #b3fc9f);
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 25px;
+        }
+
+        .slider-button {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 44px;
+            height: 44px;
+            background: #ffdd9f;
+            border-radius: 50%;
+            cursor: grab;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .slider-button:active {
+            cursor: grabbing;
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .slider-button::after {
+            content: "→";
+            font-size: 18px;
+            color: #ff6f61;
+            font-weight: bold;
+        }
+
+        .slider-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #ff6f61;
+            font-size: 14px;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .controls {
+            padding: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-verify {
+            background: #ff6f61;
+            color: white;
+        }
+
+        .btn-verify:hover {
+            background: #ff4d4d;
+            transform: translateY(-2px);
+        }
+
+        .btn-refresh {
+            background: #61dafb;
+            color: white;
+        }
+
+        .btn-refresh:hover {
+            background: #2196f3;
+            transform: translateY(-2px);
+        }
+
+        .status-message {
+            padding: 15px 20px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .loading {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .shake {
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes success {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .success {
+            animation: success 0.6s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="captcha-container">
+        <div class="captcha-header">
+            🧩 验证
+        </div>
+        
+        <div class="puzzle-container" id="puzzleContainer">
+            <img class="puzzle-bg" id="puzzleBg" src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=240&fit=crop" alt="拼图背景">
+            <div class="puzzle-hole" id="puzzleHole"></div>
+            <div class="puzzle-piece" id="puzzlePiece"></div>
+        </div>
+        
+        <div class="slider-container">
+            <div class="slider-track" id="sliderTrack">
+                <div class="slider-bg" id="sliderBg"></div>
+                <div class="slider-button" id="sliderButton">
+                    <img src="https://via.placeholder.com/20" alt="拖动图标" style="width: 20px; height: 20px;">
+                </div>
+
+                <div class="slider-text" id="sliderText">向右拖动滑块完成拼图</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-verify" id="verifyBtn">验证</button>
+            <button class="btn btn-refresh" id="refreshBtn">刷新</button>
+        </div>
+        
+        <div class="status-message" id="statusMessage"></div>
+    </div>
+
+    <script>
+        class SlidePuzzle {
+            constructor() {
+                this.initElements();
+                this.initVariables();
+                this.initEvents();
+                this.generatePuzzle();
+            }
+
+            initElements() {
+                this.container = document.getElementById('puzzleContainer');
+                this.puzzleBg = document.getElementById('puzzleBg');
+                this.puzzleHole = document.getElementById('puzzleHole');
+                this.puzzlePiece = document.getElementById('puzzlePiece');
+                this.sliderTrack = document.getElementById('sliderTrack');
+                this.sliderBg = document.getElementById('sliderBg');
+                this.sliderButton = document.getElementById('sliderButton');
+                this.sliderText = document.getElementById('sliderText');
+                this.verifyBtn = document.getElementById('verifyBtn');
+                this.refreshBtn = document.getElementById('refreshBtn');
+                this.statusMessage = document.getElementById('statusMessage');
+            }
+
+            initVariables() {
+                this.isDragging = false;
+                this.startX = 0;
+                this.currentX = 0;
+                this.maxSlideDistance = 0;
+                this.tolerance = 10;
+                this.isCompleted = false;
+                this.holeX = 0;
+                this.pieceX = 0;
+            }
+
+            initEvents() {
+                // 鼠标事件
+                this.sliderButton.addEventListener('mousedown', this.handleStart.bind(this));
+                document.addEventListener('mousemove', this.handleMove.bind(this));
+                document.addEventListener('mouseup', this.handleEnd.bind(this));
+
+                // 触摸事件
+                this.sliderButton.addEventListener('touchstart', this.handleStart.bind(this));
+                document.addEventListener('touchmove', this.handleMove.bind(this));
+                document.addEventListener('touchend', this.handleEnd.bind(this));
+
+                // 按钮事件
+                this.verifyBtn.addEventListener('click', this.verify.bind(this));
+                this.refreshBtn.addEventListener('click', this.refresh.bind(this));
+
+                // 图片加载事件
+                this.puzzleBg.addEventListener('load', this.onImageLoad.bind(this));
+            }
+
+            generatePuzzle() {
+                // 随机生成缺口位置
+                const containerWidth = this.container.offsetWidth;
+                const containerHeight = this.container.offsetHeight;
+                const pieceWidth = 60;
+                const pieceHeight = 60;
+
+                // 确保缺口不会太靠近边缘
+                const minX = pieceWidth + 50;
+                const maxX = containerWidth - pieceWidth - 50;
+                const minY = 20;
+                const maxY = containerHeight - pieceHeight - 20;
+
+                this.holeX = Math.random() * (maxX - minX) + minX;
+                const holeY = Math.random() * (maxY - minY) + minY;
+
+                // 设置缺口位置
+                this.puzzleHole.style.left = this.holeX + 'px';
+                this.puzzleHole.style.top = holeY + 'px';
+
+                // 设置拼图块初始位置（左侧）
+                this.pieceX = 10;
+                this.puzzlePiece.style.left = this.pieceX + 'px';
+                this.puzzlePiece.style.top = holeY + 'px';
+
+                // 计算最大滑动距离和拼图移动距离
+                this.maxSlideDistance = this.sliderTrack.offsetWidth - this.sliderButton.offsetWidth;
+                this.maxPieceDistance = this.holeX - this.pieceX;
+
+                // 重置状态
+                this.resetSlider();
+                this.hideStatus();
+            }
+
+            onImageLoad() {
+            // 图片加载完成后更新拼图块背景
+            this.updatePieceBackground();
+            }
+
+
+            updatePieceBackground() {
+                const rect = this.puzzleBg.getBoundingClientRect();
+                const containerRect = this.container.getBoundingClientRect();
+                
+                // 计算拼图块相对于图片的位置
+                const pieceRect = this.puzzlePiece.getBoundingClientRect();
+                const relativeX = pieceRect.left - containerRect.left;
+                const relativeY = pieceRect.top - containerRect.top;
+
+                // 设置拼图块的背景图片
+                this.puzzlePiece.style.backgroundImage = `url(${this.puzzleBg.src})`;
+                this.puzzlePiece.style.backgroundSize = `${rect.width}px ${rect.height}px`;
+                this.puzzlePiece.style.backgroundPosition = `-${this.holeX}px -${relativeY}px`;
+                this.puzzlePiece.style.backgroundRepeat = 'no-repeat';
+            }
+
+            handleStart(e) {
+                if (this.isCompleted) return;
+
+                this.isDragging = true;
+                this.startX = this.getEventX(e);
+                this.sliderButton.style.transition = 'none';
+                this.sliderBg.style.transition = 'none';
+                this.puzzlePiece.style.transition = 'none';
+                
+                e.preventDefault();
+            }
+
+            handleMove(e) {
+             if (!this.isDragging || this.isCompleted) return;
+
+            const currentX = this.getEventX(e);
+         const deltaX = currentX - this.startX;
+    
+            // 允许滑块在整个滑道范围内移动
+         const newX = Math.max(0, Math.min(deltaX, this.maxSlideDistance));
+
+         // 更新滑块位置
+         this.sliderButton.style.left = (newX + 3) + 'px';
+         this.sliderBg.style.width = ((newX / this.maxSlideDistance) * 100) + '%';
+
+         // 更新拼图块位置 - 拼图块移动距离与滑块成比例，但可以超过挖空位置
+         const progress = newX / this.maxSlideDistance;
+          const maxPieceMovement = this.container.offsetWidth - this.pieceX - 60; // 容器宽度减去拼图块宽度
+          const pieceCurrentX = Math.max(this.pieceX, Math.min(this.container.offsetWidth - this.puzzlePiece.offsetWidth, this.pieceX + (progress * maxPieceMovement)));
+          this.puzzlePiece.style.left = pieceCurrentX + 'px';
+
+         this.currentX = newX;
+
+            e.preventDefault();
+         }
+
+
+            handleEnd(e) {
+                if (!this.isDragging) return;
+
+                this.isDragging = false;
+                this.sliderButton.style.transition = 'all 0.3s ease';
+                this.sliderBg.style.transition = 'width 0.3s ease';
+                this.puzzlePiece.style.transition = 'all 0.3s ease';
+
+                // 检查是否完成拼图
+                this.checkCompletion();
+            }
+
+            getEventX(e) {
+                return e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+            }
+
+            checkCompletion() {
+                // 计算拼图块当前位置
+                const progress = this.currentX / this.maxSlideDistance;
+                const maxPieceMovement = this.container.offsetWidth - this.pieceX - 60;
+                const pieceCurrentX = this.pieceX + (progress * maxPieceMovement);
+                const distance = Math.abs(pieceCurrentX - this.holeX);
+
+                if (distance <= this.tolerance) {
+                    this.complete();
+                } else {
+                    this.reset();
+                }
+            }
+
+            complete() {
+    this.isCompleted = true;
+    
+    // 精确对齐 - 拼图块对齐到缺口位置
+    this.puzzlePiece.style.left = this.holeX + 'px';
+    
+    // 滑块对齐到对应位置 - 计算正确的滑块位置
+    const maxPieceMovement = this.container.offsetWidth - this.pieceX - 60; // 容器宽度减去拼图块宽度
+    const requiredProgress = (this.holeX - this.pieceX) / maxPieceMovement;
+    const correctSliderPosition = requiredProgress * this.maxSlideDistance;
+    this.sliderButton.style.left = (correctSliderPosition + 3) + 'px';
+    this.sliderBg.style.width = (requiredProgress * 100) + '%';
+    this.sliderBg.style.background = 'linear-gradient(90deg, #ff6f61, #61dafb)';
+    
+    // 更新文本和按钮
+    this.sliderText.textContent = '验证成功！';
+    this.sliderText.style.color = '#FFFFFF';
+    this.sliderText.style.left = '10px'; // 文字显示在绿色区域左侧
+    this.sliderText.style.transform = 'translateY(-50%)'; // 只保持垂直居中
+    this.sliderText.style.textAlign = 'left';
+    this.sliderButton.style.background = '#ff6f61';
+    this.sliderButton.innerHTML = '✓';
+    
+    // 显示成功动画
+    this.container.classList.add('success');
+    setTimeout(() => {
+        this.container.classList.remove('success');
+    }, 600);
+
+    this.showStatus('验证成功！拼图完成！', 'success');
+        window.location.href = 'dashboard.html';
+}
+
+
+            reset() {
+                // 震动效果
+                this.container.classList.add('shake');
+                setTimeout(() => {
+                    this.container.classList.remove('shake');
+                }, 500);
+
+                // 重置位置
+                setTimeout(() => {
+                    this.resetSlider();
+                }, 300);
+
+                this.showStatus('位置不正确，请重试', 'error');
+
+                // 添加自动刷新功能
+                setTimeout(() => {
+                    this.refresh();
+                }, 1000);
+            }
+
+            resetSlider() {
+                this.currentX = 0;
+                this.sliderButton.style.left = '3px';
+                this.sliderBg.style.width = '0%';
+                this.sliderBg.style.background = 'linear-gradient(90deg, #ff6f61, #61dafb)';
+                this.puzzlePiece.style.left = this.pieceX + 'px';
+                this.sliderText.textContent = '向右拖动滑块完成拼图';
+                this.sliderText.style.color = '#ff6f61';
+                this.sliderText.style.left = '50%'; // 重置为居中
+                this.sliderText.style.transform = 'translate(-50%, -50%)'; // 重置为完全居中
+                this.sliderText.style.textAlign = 'center';
+                this.sliderButton.style.background = '#ffdd9f';
+                this.sliderButton.innerHTML = '';
+                this.isCompleted = false;
+            }
+
+            verify() {
+    if (this.isCompleted) {
+        this.showStatus('验证通过！', 'success');
+        this.verifyBtn.disabled = true; // 禁用验证按钮
+    } else {
+        this.showStatus('请先完成拼图验证', 'error');
+    }
+}
+
+
+            refresh() {
+                // 添加加载效果
+                this.container.classList.add('loading');
+                
+                // 使用Unsplash的不同图片 - 预定义的可用图片ID列表
+                const imageIds = [
+                    '1506905925346-21bda4d32df4',  // 山景
+                    '1519834785169-98be25ec3f84',  // 自然风景
+                    '1506260408121-e353d10b87c7',  // 海景
+                    '1519834785169-98be25ec3f84',  // 森林
+                    '1506905925346-21bda4d32df4',  // 山峰
+                    '1519834785169-98be25ec3f84'   // 湖泊
+                ];
+                
+                // 随机选择一个图片ID
+                const randomIndex = Math.floor(Math.random() * imageIds.length);
+                const selectedImageId = imageIds[randomIndex];
+                
+                // 生成新的图片URL
+                this.puzzleBg.src = `https://images.unsplash.com/photo-${selectedImageId}?w=400&h=240&fit=crop&t=${Date.now()}`;
+                
+                // 确保图片加载完成后再生成拼图
+                this.puzzleBg.onload = () => {
+                    this.generatePuzzle();
+                    this.container.classList.remove('loading');
+                };
+                
+                // 处理图片加载失败的情况
+                this.puzzleBg.onerror = () => {
+                    console.log('图片加载失败，重新生成拼图');
+                    this.generatePuzzle();
+                    this.container.classList.remove('loading');
+                };
+            }
+
+            showStatus(message, type) {
+                this.statusMessage.textContent = message;
+                this.statusMessage.className = `status-message status-${type}`;
+                this.statusMessage.style.display = 'block';
+
+                setTimeout(() => {
+                    this.hideStatus();
+                }, 3000);
+            }
+
+            hideStatus() {
+                this.statusMessage.style.display = 'none';
+            }
+        }
+
+        // 初始化拼图验证码
+        document.addEventListener('DOMContentLoaded', () => {
+            new SlidePuzzle();
+        });
+    </script>
+</body>
+</html>
